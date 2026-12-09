@@ -26,76 +26,71 @@ class HbdCardScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFB845FF), // Exact Figma background color (#B845FF)
+      backgroundColor: const Color(0xFFB845FF), // Exact Figma background color
       body: SafeArea(
-        child: Column(
+        bottom: false,
+        child: Stack(
           children: [
-            const SizedBox(height: 48),
-            // "HBD" Text
-            const Text(
-              'HBD',
-              style: TextStyle(
-                fontSize: 64,
-                fontWeight: FontWeight.w900,
-                color: Colors.white,
-                letterSpacing: 2.0,
-                height: 1.0,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 8),
-            // "Mariam" Text
-            const Text(
-              'Mariam',
-              style: TextStyle(
-                fontSize: 48,
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
-                letterSpacing: 1.2,
-                height: 1.0,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 24),
-            // Illustration Container matching Figma frame
-            Expanded(
-              child: Container(
-                width: double.infinity,
-                margin: const EdgeInsets.symmetric(horizontal: 20),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(24),
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(24),
-                  child: Image.network(
-                    'https://images.unsplash.com/photo-1513151233558-d860c5398176?q=80&w=1000&auto=format&fit=crop',
-                    fit: BoxFit.contain,
-                    loadingBuilder: (context, child, loadingProgress) {
-                      if (loadingProgress == null) return child;
-                      return const Center(
-                        child: CircularProgressIndicator(
-                          color: Colors.white,
-                        ),
-                      );
-                    },
-                    errorBuilder: (context, error, stackTrace) {
-                      return Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: const [
-                          Icon(Icons.cake_rounded, size: 100, color: Colors.white),
-                          SizedBox(height: 16),
-                          Text(
-                            '🎂 🎉 🎈',
-                            style: TextStyle(fontSize: 32),
-                          ),
-                        ],
-                      );
-                    },
+            // Top Texts (HBD & Mariam)
+            Align(
+              alignment: Alignment.topCenter,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const SizedBox(height: 50),
+                  const Text(
+                    'HBD',
+                    style: TextStyle(
+                      fontSize: 56,
+                      fontWeight: FontWeight.w900,
+                      color: Colors.white,
+                      letterSpacing: 2.0,
+                      height: 1.0,
+                    ),
+                    textAlign: TextAlign.center,
                   ),
-                ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Mariam',
+                    style: TextStyle(
+                      fontSize: 42,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                      letterSpacing: 1.2,
+                      height: 1.0,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ],
               ),
             ),
-            const SizedBox(height: 40),
+            // 3D Cake & Balloons pinned to bottom exactly like Figma bounding box
+            Positioned(
+              bottom: 0,
+              left: 0,
+              right: 0,
+              child: Image.network(
+                'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?q=80&w=1000&auto=format&fit=crop',
+                fit: BoxFit.fitWidth,
+                alignment: Alignment.bottomCenter,
+                loadingBuilder: (context, child, loadingProgress) {
+                  if (loadingProgress == null) return child;
+                  return const SizedBox(
+                    height: 300,
+                    child: Center(
+                      child: CircularProgressIndicator(color: Colors.white),
+                    ),
+                  );
+                },
+                errorBuilder: (container, error, stackTrace) {
+                  return Container(
+                    height: 300,
+                    alignment: Alignment.center,
+                    child: const Icon(Icons.cake, size: 100, color: Colors.white),
+                  );
+                },
+              ),
+            ),
           ],
         ),
       ),
