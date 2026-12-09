@@ -26,16 +26,16 @@ class HbdCardScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFB845FF), // Exact Figma background color
+      backgroundColor: const Color(0xFFB845FF), // Exact Figma background color (#B845FF)
       body: SafeArea(
         child: Column(
           children: [
-            const SizedBox(height: 50),
+            const SizedBox(height: 48),
             // "HBD" Text
             const Text(
               'HBD',
               style: TextStyle(
-                fontSize: 60,
+                fontSize: 64,
                 fontWeight: FontWeight.w900,
                 color: Colors.white,
                 letterSpacing: 2.0,
@@ -56,34 +56,25 @@ class HbdCardScreen extends StatelessWidget {
               ),
               textAlign: TextAlign.center,
             ),
-            const SizedBox(height: 32),
-            // Illustration Container (matching Figma pink bounding box & layout)
+            const SizedBox(height: 24),
+            // Illustration Container matching Figma frame
             Expanded(
               child: Container(
                 width: double.infinity,
-                margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                margin: const EdgeInsets.symmetric(horizontal: 20),
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(24),
                 ),
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(24),
                   child: Image.network(
                     'https://images.unsplash.com/photo-1513151233558-d860c5398176?q=80&w=1000&auto=format&fit=crop',
                     fit: BoxFit.contain,
-                    errorBuilder: (context, error, stackTrace) {
-                      return const Center(
-                        child: Icon(
-                          Icons.cake_rounded,
-                          size: 140,
-                          color: Colors.white,
-                        ),
-                      );
-                    },
                   ),
                 ),
               ),
             ),
-            const SizedBox(height: 30),
+            const SizedBox(height: 40),
           ],
         ),
       ),
