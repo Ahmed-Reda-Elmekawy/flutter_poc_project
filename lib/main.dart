@@ -11,9 +11,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'HBD Card',
+      title: 'HBD Mariam',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.pinkAccent),
         useMaterial3: true,
       ),
       home: const HbdCardScreen(),
@@ -21,186 +20,87 @@ class MyApp extends StatelessWidget {
   }
 }
 
-class HbdCardScreen extends StatefulWidget {
+class HbdCardScreen extends StatelessWidget {
   const HbdCardScreen({super.key});
-
-  @override
-  State<HbdCardScreen> createState() => _HbdCardScreenState();
-}
-
-class _HbdCardScreenState extends State<HbdCardScreen> with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  late Animation<double> _scaleAnimation;
-  bool _isCelebrating = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      duration: const Duration(seconds: 2),
-      vsync: this,
-    )..repeat(reverse: true);
-
-    _scaleAnimation = Tween<double>(begin: 0.95, end: 1.05).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-    );
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: [Color(0xFF6A11CB), Color(0xFF2575FC)],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-        ),
-        child: SafeArea(
-          child: Center(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(24.0),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  // App Title / Header
-                  const Text(
-                    '🎉 Happy Birthday! 🎂',
-                    style: TextStyle(
-                      fontSize: 28,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                      letterSpacing: 1.2,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 24),
+      backgroundColor: const Color(0xFFB845FF), // Exact Figma magenta/purple background color
+      body: SafeArea(
+        child: SizedBox.expand(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Spacer(flex: 1),
+              // HBD Header
+              const Text(
+                'HBD',
+                style: TextStyle(
+                  fontSize: 64,
+                  fontWeight: FontWeight.w900,
+                  color: Colors.white,
+                  letterSpacing: 2.5,
+                ),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 4),
+              // Mariam Header
+              const Text(
+                'Mariam',
+                style: TextStyle(
+                  fontSize: 48,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                  letterSpacing: 1.5,
+                ),
+                textAlign: TextAlign.center,
+              ),
+              const Spacer(flex: 1),
 
-                  // HBD Card Container with Scale Animation
-                  ScaleTransition(
-                    scale: _scaleAnimation,
-                    child: Container(
-                      width: double.infinity,
-                      constraints: const BoxConstraints(maxWidth: 400),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(28),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.2),
-                            blurRadius: 20,
-                            offset: const Offset(0, 10),
-                          ),
-                        ],
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(32.0),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            // Cake Icon / Illustration badge
-                            Container(
-                              padding: const EdgeInsets.all(20),
-                              decoration: BoxDecoration(
-                                color: Colors.pink.shade50,
-                                shape: BoxShape.circle,
+              // 3D Cake & Balloons Illustration Area matching Figma
+              Expanded(
+                flex: 5,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      // 3D Cake & Balloons Illustration from Unsplash (matching 3D pastel aesthetic)
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(24),
+                        child: Image.network(
+                          'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?q=80&w=1000&auto=format&fit=crop',
+                          fit: BoxFit.contain,
+                          loadingBuilder: (context, child, loadingProgress) {
+                            if (loadingProgress == null) return child;
+                            return const Center(
+                              child: CircularProgressIndicator(
+                                color: Colors.white,
                               ),
-                              child: const Icon(
-                                Icons.cake_rounded,
-                                size: 64,
-                                color: Colors.pinkAccent,
-                              ),
-                            ),
-                            const SizedBox(height: 20),
-
-                            // Recipient Name
-                            const Text(
-                              'Dear Friend,',
-                              style: TextStyle(
-                                fontSize: 22,
-                                fontWeight: FontWeight.bold,
-                                color: Color(0xFF333333),
-                              ),
-                            ),
-                            const SizedBox(height: 12),
-
-                            // Birthday Message
-                            Text(
-                              'Wishing you a day filled with happiness and a year filled with joy. May all your dreams and wishes come true!',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                fontSize: 16,
-                                color: Colors.grey.shade600,
-                                height: 1.5,
-                              ),
-                            ),
-                            const SizedBox(height: 28),
-
-                            // Celebration Interactive Button
-                            SizedBox(
-                              width: double.infinity,
-                              height: 50,
-                              child: ElevatedButton.icon(
-                                onPressed: () {
-                                  setState(() {
-                                    _isCelebrating = !_isCelebrating;
-                                  });
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                      content: Text(_isCelebrating
-                                          ? '🎈 Celebration mode activated! 🎉'
-                                          : '✨ Send warmest wishes!'),
-                                      backgroundColor: Colors.pinkAccent,
-                                      behavior: SnackBarBehavior.floating,
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(10),
-                                      ),
-                                    ),
-                                  );
-                                },
-                                icon: const Icon(Icons.celebration_rounded, color: Colors.white),
-                                label: const Text(
-                                  'Celebrate!',
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.white,
-                                  ),
+                            );
+                          },
+                          errorBuilder: (context, error, stackTrace) {
+                            return Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: const [
+                                Icon(Icons.cake_rounded, size: 120, color: Colors.white),
+                                SizedBox(height: 16),
+                                Text(
+                                  '🎂 🎉 🎈',
+                                  style: TextStyle(fontSize: 40),
                                 ),
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: Colors.pinkAccent,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(16),
-                                  ),
-                                  elevation: 4,
-                                ),
-                              ),
-                            ),
-                          ],
+                              ],
+                            );
+                          },
                         ),
                       ),
-                    ),
+                    ],
                   ),
-                  const SizedBox(height: 30),
-
-                  // Footer note
-                  Text(
-                    'Created with Flutter 💙',
-                    style: TextStyle(
-                      color: Colors.white.withOpacity(0.8),
-                      fontSize: 14,
-                    ),
-                  ),
-                ],
+                ),
               ),
-            ),
+              const Spacer(flex: 1),
+            ],
           ),
         ),
       ),
