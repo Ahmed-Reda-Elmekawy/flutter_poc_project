@@ -70,6 +70,27 @@ class HbdCardScreen extends StatelessWidget {
                   child: Image.network(
                     'https://images.unsplash.com/photo-1513151233558-d860c5398176?q=80&w=1000&auto=format&fit=crop',
                     fit: BoxFit.contain,
+                    loadingBuilder: (context, child, loadingProgress) {
+                      if (loadingProgress == null) return child;
+                      return const Center(
+                        child: CircularProgressIndicator(
+                          color: Colors.white,
+                        ),
+                      );
+                    },
+                    errorBuilder: (context, error, stackTrace) {
+                      return Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: const [
+                          Icon(Icons.cake_rounded, size: 100, color: Colors.white),
+                          SizedBox(height: 16),
+                          Text(
+                            '🎂 🎉 🎈',
+                            style: TextStyle(fontSize: 32),
+                          ),
+                        ],
+                      );
+                    },
                   ),
                 ),
               ),
