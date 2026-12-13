@@ -49,9 +49,7 @@ class WhatsAppChatScreen extends StatelessWidget {
               ),
               child: const CircleAvatar(
                 radius: 18,
-                backgroundImage: NetworkImage(
-                  'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop',
-                ),
+                backgroundImage: AssetImage('assets/images/profile_ahmed.jpg'),
               ),
             ),
             const SizedBox(width: 10),
@@ -108,8 +106,7 @@ class WhatsAppChatScreen extends StatelessWidget {
                   // 4. Outgoing Message with Image Card
                   _buildOutgoingImageMessage(
                     text: 'what a Great Content Tp learn Flutter',
-                    imageUrl:
-                        'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=600&auto=format&fit=crop',
+                    imagePath: 'assets/images/chat_post.jpg',
                   ),
                   const SizedBox(height: 12),
 
@@ -192,7 +189,7 @@ class WhatsAppChatScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildOutgoingMessage({required String text} ) {
+  Widget _buildOutgoingMessage({required String text}) {
     return Align(
       alignment: Alignment.centerRight,
       child: Container(
@@ -212,7 +209,7 @@ class WhatsAppChatScreen extends StatelessWidget {
 
   Widget _buildOutgoingImageMessage({
     required String text,
-    required String imageUrl,
+    required String imagePath,
   }) {
     return Align(
       alignment: Alignment.centerRight,
@@ -228,8 +225,8 @@ class WhatsAppChatScreen extends StatelessWidget {
           children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(8),
-              child: Image.network(
-                imageUrl,
+              child: Image.asset(
+                imagePath,
                 height: 160,
                 width: double.infinity,
                 fit: BoxFit.cover,
